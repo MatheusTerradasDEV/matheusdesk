@@ -336,7 +336,7 @@ class _FileManagerPageState extends State<FileManagerPage>
                                 },
                                 child: SvgPicture.asset(
                                   "assets/refresh.svg",
-                                  colorFilter: svgColor(Colors.white),
+                                  colorFilter: svgColor(Color(0xFF111111)),
                                 ),
                                 color: MyTheme.accent,
                                 hoverColor: MyTheme.accent80,

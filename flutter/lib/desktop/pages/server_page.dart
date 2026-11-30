@@ -462,8 +462,8 @@ class _CmHeaderState extends State<_CmHeader>
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            Color(0xff00bfe1),
-            Color(0xff7c3aed),
+            Color(0xff2a2a2a),
+            Color(0xff111111),
           ],
         ),
       ),
@@ -984,11 +984,11 @@ class _CmControlPanel extends StatelessWidget {
                     onClick: () => handleVoiceCall(true),
                     icon: Icon(
                       Icons.call_rounded,
-                      color: Colors.white,
+                      color: Color(0xFF111111),
                       size: 14,
                     ),
                     text: "Accept",
-                    textColor: Colors.white),
+                    textColor: Color(0xFF111111)),
               ),
               Expanded(
                 child: buildButton(
@@ -1027,11 +1027,11 @@ class _CmControlPanel extends StatelessWidget {
             },
             icon: Icon(
               Icons.security_rounded,
-              color: Colors.white,
+              color: Color(0xFF111111),
               size: 14,
             ),
             text: 'Elevate',
-            textColor: Colors.white,
+            textColor: Color(0xFF111111),
           ),
         ),
         Row(
@@ -1063,7 +1063,7 @@ class _CmControlPanel extends StatelessWidget {
                 color: MyTheme.accent,
                 onClick: handleClose,
                 text: 'Close',
-                textColor: Colors.white)),
+                textColor: Color(0xFF111111))),
       ],
     ).marginOnly(bottom: buttonBottomMargin);
   }
@@ -1112,7 +1112,7 @@ class _CmControlPanel extends StatelessWidget {
                         windowManager.minimize();
                       },
                       text: 'Accept',
-                      textColor: Colors.white,
+                      textColor: Color(0xFF111111),
                     ),
                   ],
                 ),
