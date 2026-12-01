@@ -1,0 +1,23 @@
+name: Verificar APK
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        type: string
+        default: "matheusdesk-1.5.3-v3"
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar e verificar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ inputs.tag }}" -R "${{ github.repository }}" -p '*.apk'
+          BT=/usr/local/lib/android/sdk/build-tools/$(ls /usr/local/lib/android/sdk/build-tools/ | tail -n 1)
+          for f in *.apk; do
+            echo "===== $f"
+            $BT/apksigner verify -v --print-certs "$f" || true
+            $BT/zipalign -c -P 16 -v 4 "$f" | tail -n 3 || true
+            $BT/aapt2 dump badging "$f" | head -n 5 || true
+          done
